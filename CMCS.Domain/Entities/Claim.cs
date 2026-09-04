@@ -32,6 +32,10 @@ public class Claim
     public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
 
     public ICollection<Document>? Documents { get; set; }
+    public ICollection<AuditLog>? AuditLogs { get; set; }
+
+    public bool IsFlaggedByOCR { get; set; } = false;
+    public string OCRNote { get; set; } = string.Empty;
 
     public void CalculateTotal()
     {

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
+using CMCS.Application.Attributes;
 
 namespace CMCS.Application.ViewModels;
 
@@ -15,6 +16,9 @@ public class CreateClaimViewModel
 
     public string Notes { get; set; } = string.Empty;
 
+    // The uploaded supporting document
     [Required(ErrorMessage = "Please upload a supporting document.")]
+    [AllowedExtensions(new string[] { ".pdf", ".docx", ".xlsx" })]
+    [MaxFileSize(5 * 1024 * 1024)] // 5MB limit
     public IFormFile File { get; set; } = null!;
 }

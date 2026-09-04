@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.Infrastructure", "CMCS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.WebUI", "CMCS.WebUI\CMCS.WebUI.csproj", "{0B80D3C9-5F1A-49F2-855A-92E51085257D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.Tests", "CMCS.Tests\CMCS.Tests.csproj", "{8607510B-E567-4B49-81F3-BA43973BE474}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{0B80D3C9-5F1A-49F2-855A-92E51085257D}.Release|x64.Build.0 = Release|Any CPU
 		{0B80D3C9-5F1A-49F2-855A-92E51085257D}.Release|x86.ActiveCfg = Release|Any CPU
 		{0B80D3C9-5F1A-49F2-855A-92E51085257D}.Release|x86.Build.0 = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|x64.Build.0 = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Debug|x86.Build.0 = Debug|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|x64.ActiveCfg = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|x64.Build.0 = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|x86.ActiveCfg = Release|Any CPU
+		{8607510B-E567-4B49-81F3-BA43973BE474}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

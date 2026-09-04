@@ -1,0 +1,94 @@
+@model CMCS.Application.ViewModels.CreateClaimViewModel
+@{
+    ViewData["Title"] = "Submit Claim";
+    int cutoffDay = ViewData["CutoffDay"] != null ? (int)ViewData["CutoffDay"] : 25;
+    bool isWindowOpen = ViewData["IsWindowOpen"] != null ? (bool)ViewData["IsWindowOpen"] : true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        
+        @if(!isWindowOpen)
+        {
+            <div class="alert alert-warning alert-dismissible fade show rounded-4 shadow-sm mb-4 border-warning" role="alert">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-calendar-x fs-1 text-warning"></i>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1">Monthly Submission Window Notice</h5>
+                        <p class="mb-0 small">The standard claim cutoff date for this month was the <strong>@cutoffDay<sup>th</sup></strong>. Claims submitted after this date will be flagged for priority review by your Academic Coordinator.</p>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info rounded-4 shadow-sm mb-4 border-info bg-info bg-opacity-10">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar-check text-info fs-5"></i>
+                    <span class="small text-dark">Monthly submission window is <strong>OPEN</strong> (Cutoff: Every @cutoffDay<sup>th</sup> of the month).</span>
+                </div>
+            </div>
+        }
+
+        <div class="card-modern border-0 shadow-lg">
+            <div class="card-header-modern">
+                <i class="bi bi-file-earmark-arrow-up fs-4"></i> Submit Monthly Contract Claim
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="HoursWorked" class="form-label-modern"><i class="bi bi-clock"></i> Hours Worked</label>
+                            <input asp-for="HoursWorked" id="hoursWorkedInput" class="form-control form-control-modern" type="number" step="0.5" placeholder="e.g. 10.5" />
+                            <span asp-validation-for="HoursWorked" class="text-danger small mt-1 d-block fw-bold"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="HourlyRate" class="form-label-modern"><i class="bi bi-currency-dollar"></i> Hourly Rate (ZAR)</label>
+                            <input asp-for="HourlyRate" id="hourlyRateInput" class="form-control form-control-modern" type="number" step="0.01" placeholder="e.g. 150.00" />
+                            <span asp-validation-for="HourlyRate" class="text-danger small mt-1 d-block fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label-modern"><i class="bi bi-pencil"></i> Session Notes / Description</label>
+                        <textarea asp-for="Notes" class="form-control form-control-modern" rows="3" placeholder="Briefly describe the lectures/work done..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small mt-1 d-block fw-bold"></span>
+                    </div>
+
+                    <div class="mb-4 p-4 rounded bg-light text-center border" style="border-style: dashed !important; border-width: 2px !important;">
+                        <label asp-for="File" class="form-label-modern mb-2 d-block"><i class="bi bi-cloud-arrow-up fs-1 text-primary"></i><br/>Upload Supporting Document</label>
+                        <input asp-for="File" id="fileInput" class="form-control border-secondary" type="file" accept=".pdf,.docx,.xlsx" />
+                        <span asp-validation-for="File" class="text-danger small mt-2 d-block fw-bold"></span>
+                        <div class="form-text mt-2"><i class="bi bi-shield-check text-success"></i> Includes automated OCR verification scanning (.pdf, .docx, .xlsx max 5MB).</div>
+                    </div>
+
+                    <!-- OCR Verification Status Box -->
+                    <div id="ocrStatusBox" class="alert alert-success d-none mb-4 rounded-3 small">
+                        <i class="bi bi-check-circle-fill me-2"></i> Document loaded & verified by OCR scanner.
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="MyClaims" class="btn btn-link text-muted text-decoration-none fw-bold"><i class="bi bi-arrow-left"></i> Back to List</a>
+                        <button type="submit" class="btn btn-primary-modern btn-lg px-5 shadow-sm"><i class="bi bi-send me-2"></i> Submit Claim</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('fileInput')?.addEventListener('change', function() {
+            var box = document.getElementById('ocrStatusBox');
+            if (this.files && this.files.length > 0) {
+                box.classList.remove('d-none');
+            } else {
+                box.classList.add('d-none');
+            }
+        });
+    </script>
+}

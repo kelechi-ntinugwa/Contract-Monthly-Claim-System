@@ -1,8 +1,48 @@
-﻿@{
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-section text-center position-relative">
+    <div class="row align-items-center">
+        <div class="col-lg-6 text-lg-start text-center ps-lg-5 z-1">
+            <h1 class="hero-title">Intelligent<br />Contract Claims.</h1>
+            <p class="hero-subtitle">Simplify your monthly billing process. AI-powered intent recognition, lightning-fast approvals, and enterprise-grade security for your university contracts.</p>
+            
+            <div class="mt-4 gap-3 d-flex flex-wrap justify-content-lg-start justify-content-center">
+                <a asp-controller="Claims" asp-action="Create" class="btn btn-primary-modern btn-lg shadow rounded-pill">
+                    <i class="bi bi-file-earmark-plus me-2"></i> Submit New Claim
+                </a>
+                <a asp-controller="AI" asp-action="Chat" class="btn bg-white btn-lg shadow-sm border border-light text-primary fw-bold" style="border-radius: 50rem;">
+                    <i class="bi bi-robot me-2"></i> Ask AI Assistant
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0 text-center text-lg-end pe-lg-5">
+            <img src="~/images/hero_bg.png" alt="CMCS Landing Visual" class="hero-image border-0 shadow-lg" style="max-width: 90%; border-radius: 20px;" />
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card-modern p-4 h-100 border-0">
+            <div class="display-5 text-primary mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h4 class="fw-bold text-dark">Fast Processing</h4>
+            <p class="text-muted">Role-based access dynamically routes your claims directly to coordinators for near-instant approval.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card-modern p-4 h-100 border-0">
+            <div class="display-5 text-info mb-3"><i class="bi bi-shield-check"></i></div>
+            <h4 class="fw-bold text-dark">Secure Uploads</h4>
+            <p class="text-muted">Strict validation ensures all your invoices and timesheets are safely stored and permanently retrievable.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card-modern p-4 h-100 border-0">
+            <div class="display-5 text-success mb-3"><i class="bi bi-chat-left-dots-fill"></i></div>
+            <h4 class="fw-bold text-dark">RAG AI Enabled</h4>
+            <p class="text-muted">Query the CMCS ledger naturally. Our advanced AI scans claims safely to provide immediate answers.</p>
+        </div>
+    </div>
 </div>

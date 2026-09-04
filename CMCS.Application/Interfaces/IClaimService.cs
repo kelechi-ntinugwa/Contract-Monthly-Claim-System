@@ -9,4 +9,6 @@ public interface IClaimService
     Task<IEnumerable<Claim>> GetApprovedClaimsAsync();
     Task ApproveClaimAsync(int claimId);
     Task RejectClaimAsync(int claimId);
+    Task BulkApproveAsync(IEnumerable<int> claimIds);
+    Task BulkRejectAsync(IEnumerable<int> claimIds);
 }
